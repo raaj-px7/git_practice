@@ -1,3 +1,3 @@
-let appName = "My Personal Task Manager";
+let appName = "DesignA";
 
 console.log(appName);
