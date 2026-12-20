@@ -50,13 +50,22 @@
             const span = document.createElement("span");
             span.textContent = task;
 
+            const completeButton = document.createElement("button");
+
+            completeButton.textContent = "Complete";
+
+            completeButton.onclick = function () {
+                span.style.textDecoration = "line-through";
+                span.style.color = "gray";
+            };
+
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "Delete";
 
             deleteButton.onclick = function () {
                 li.remove();
             };
-
+            li.appendChild(completeButton);
             li.appendChild(span);
             li.appendChild(deleteButton);
 
