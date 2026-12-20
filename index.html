@@ -20,13 +20,19 @@
             border: none;
             cursor: pointer;
         }
+
+        .viewtask {
+            background-color: blueviolet;
+        }
     </style>
 </head>
 
 <body>
     <h1>MY PERSONAL Task Manager</h1>
+    <button class="viewtask">View all task</button><br>
     <input type="text" id="taskinput" placeholder="enter your Task">
-    <button id="btn" onclick="addTask()">Add Task</button>
+    <button class="btn" onclick="addTask()">Add Task</button>
+
 
     <ul id="taskList"></ul>
     <Script>
@@ -40,7 +46,19 @@
             }
 
             const li = document.createElement("li");
-            li.textContent = task;
+
+            const span = document.createElement("span");
+            span.textContent = task;
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+
+            deleteButton.onclick = function () {
+                li.remove();
+            };
+
+            li.appendChild(span);
+            li.appendChild(deleteButton);
 
             document.getElementById("taskList").appendChild(li);
 
