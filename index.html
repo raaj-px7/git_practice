@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task manager</title>
+    <link rel="Stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>MY Task Manager</h1>
+    <input type="text" id="taskinput" placeholder="enter your Task">
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+    <Script>
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const task = input.value;
+
+            if (task === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.textContent = task;
+
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = "";
+        }
+    </Script>
+</body>
+
+</html>
