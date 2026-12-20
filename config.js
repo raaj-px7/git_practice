@@ -1,3 +1,3 @@
-let appName = "DesignB";
+let appName = "devB";
 
 console.log(appName);
